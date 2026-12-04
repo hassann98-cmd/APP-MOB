@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- روی اندروید ۱۴+ (API 34+)، بدون اعلام صریح این پرمیشن، وقتی WorkManager تصمیم می‌گیره
+    NewOrderPushWorker (که getForegroundInfo با FOREGROUND_SERVICE_TYPE_DATA_SYNC پیاده‌سازی
+    کرده - نگاه کن به NotificationHelper.foregroundInfo) رو زیر فشار سیستم (Doze/quota) به
+    foreground service ارتقا بده، اپ کرش می‌کنه (MissingForegroundServiceTypeException) به‌جای
+    این‌که نوتیف سفارش جدید رو نشون بده - یعنی دقیقاً همون سناریویی که setExpedited برای حلش
+    اضافه شده بود، بدون این خط می‌تونست به یک کرش خاموش تبدیل بشه. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- روی اندروید ۱۱+ (API 30+)، بدون اعلام صریح این پکیج‌ها، خودِ اپ اصلاً نمی‌تونه ببینه
+    این اپ‌ها نصبن یا نه (package visibility) - یعنی حتی با اسم پکیج درست، PackageManager
+    خطای NameNotFound می‌داد و اپ‌های واتساپ/روبیکا/بله «نصب‌نشده» تشخیص داده می‌شدن با این‌که
+    واقعاً نصب بودن. این دقیقاً همون علت اصلی گزارش کاربر بود، نه فقط اسم پکیج اشتباه بله. -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="app.rbmain.a" />
+        <package android:name="ir.nasim" />
+    </queries>
+
+    <application
+        android:name=".JLuxeAdminApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.JLuxeAdmin">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".fcm.JLuxeFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- برای گرفتن عکس با دوربین (کارت Tracking سفارش) و پاس دادن یک content:// امن به ML Kit -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

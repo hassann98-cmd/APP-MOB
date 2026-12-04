@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="tracking_scans" path="tracking_scans/" />
+    <cache-path name="product_images" path="product_images/" />
+    <cache-path name="product_barcode_scans" path="product_barcode_scans/" />
+    <cache-path name="notification_banners" path="notification_banners/" />
+</paths>
