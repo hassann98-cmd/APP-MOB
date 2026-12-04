@@ -1,0 +1,23 @@
+=== toDomainLight vs toDomainFull benchmark (JVM, real execution via Mappers.kt) ===
+toDomainLight() is what AdminRepository.kt's `products` Flow now uses on every observeProducts() emission.
+toDomainFull() is the old behavior (parses variations/images/defaultAttributes for every row).
+
+--- N=1000 products (300 variable, 700 simple) ---
+toDomainLight (current):  1.45 ms  (child objects created: 0)
+toDomainFull  (old):      50.98 ms  (child objects created: 6700)
+reduction: 97.2%
+
+--- N=10000 products (3000 variable, 7000 simple) ---
+toDomainLight (current):  4.09 ms  (child objects created: 0)
+toDomainFull  (old):      256.31 ms  (child objects created: 67000)
+reduction: 98.4%
+
+--- N=30000 products (9000 variable, 21000 simple) ---
+toDomainLight (current):  5.32 ms  (child objects created: 0)
+toDomainFull  (old):      568.85 ms  (child objects created: 201000)
+reduction: 99.1%
+
+Note: this isolates repository/mapping-layer cost only (JVM, no Android runtime).
+Room query execution time, Compose recomposition count, and on-device allocation
+tracing require an emulator + Android Studio Profiler/Layout Inspector, which this
+environment cannot drive interactively.

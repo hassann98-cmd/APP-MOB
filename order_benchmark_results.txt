@@ -1,0 +1,13 @@
+=== OrderEntity toDomainLight vs toDomainFull benchmark (JVM) ===
+--- N=1000 orders ---
+toDomainLight (current): 1.03 ms
+toDomainFull  (old):     72.33 ms
+reduction: 98.6%
+--- N=10000 orders ---
+toDomainLight (current): 5.57 ms
+toDomainFull  (old):     176.64 ms
+reduction: 96.8%
+--- N=30000 orders ---
+toDomainLight (current): 13.96 ms
+toDomainFull  (old):     567.80 ms
+reduction: 97.5%
