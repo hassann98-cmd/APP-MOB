@@ -1,0 +1,31 @@
+{
+  "skippableComposables": 420,
+  "restartableComposables": 641,
+  "readonlyComposables": 0,
+  "totalComposables": 643,
+  "restartGroups": 641,
+  "totalGroups": 968,
+  "staticArguments": 2355,
+  "certainArguments": 81,
+  "knownStableArguments": 11843,
+  "knownUnstableArguments": 139,
+  "unknownStableArguments": 3,
+  "totalArguments": 11985,
+  "markedStableClasses": 8,
+  "inferredStableClasses": 61,
+  "inferredUnstableClasses": 36,
+  "inferredUncertainClasses": 0,
+  "effectivelyStableClasses": 69,
+  "totalClasses": 105,
+  "memoizedLambdas": 761,
+  "singletonLambdas": 0,
+  "singletonComposableLambdas": 152,
+  "composableLambdas": 369,
+  "totalLambdas": 761,
+  "featureFlags": {
+    "StrongSkipping": true,
+    "IntrinsicRemember": true,
+    "OptimizeNonSkippingGroups": true,
+    "PausableComposition": true
+  }
+}
